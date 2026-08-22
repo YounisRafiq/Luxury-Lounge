@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Luxury Lounge — Fine Sofas & Sectionals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noir:#0e0b09;
+    --espresso:#1c140f;
+    --espresso-2:#2a1e16;
+    --cream:#f3ead9;
+    --cream-dim:#cdbfa4;
+    --gold:#c9a15a;
+    --gold-light:#e9d3a3;
+    --gold-deep:#8a6a2f;
+    --wine:#5c1420;
+    --wine-light:#7a1f2c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--noir);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img,svg{display:block;max-width:100%;}
+  ::selection{background:var(--gold);color:var(--noir);}
+
+  #curtain{
+    position:fixed;inset:0;z-index:9999;
+    display:flex;
+    pointer-events:none;
+  }
+  #curtain .panel{
+    width:50%;height:100%;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.35), transparent 40%),
+      linear-gradient(135deg, var(--wine) 0%, var(--espresso-2) 55%, var(--noir) 100%);
+    position:relative;
+    transition:transform 1.4s cubic-bezier(.77,0,.18,1);
+    box-shadow:0 0 60px rgba(0,0,0,.6) inset;
+  }
+  #curtain .panel::before{
+    content:'';
+    position:absolute;inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 6px, transparent 6px 26px);
+    mix-blend-mode:multiply;
+    opacity:.6;
+  }
+  #curtain .left{left:0;}
+  #curtain .right{right:0;}
+  #curtain.open .left{transform:translateX(-102%);}
+  #curtain.open .right{transform:translateX(102%);}
+  #curtain-mark{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;z-index:2;
+    animation:markFade 2.6s ease forwards;
+  }
+  #curtain-mark span{
+    display:block;font-family:'Cormorant Garamond',serif;
+    color:var(--gold-light);letter-spacing:.35em;font-size:13px;font-weight:500;
+    margin-top:10px;text-transform:uppercase;
+  }
+  #curtain-mark .monogram{
+    font-size:52px;color:var(--gold-light);border:1px solid var(--gold);
+    width:96px;height:96px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin:0 auto;
+    box-shadow:0 0 40px rgba(201,161,90,.25);
+  }
+  @keyframes markFade{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.85);}
+    18%{opacity:1;transform:translate(-50%,-50%) scale(1);}
+    75%{opacity:1;}
+    100%{opacity:0;}
+  }
+  #curtain.done{visibility:hidden;}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:500;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 6vw;
+    transition:background .5s ease, padding .5s ease, box-shadow .5s ease;
+  }
+  header.scrolled{
+    background:rgba(14,11,9,.92);
+    padding:16px 6vw;
+    box-shadow:0 1px 0 rgba(201,161,90,.2), 0 10px 30px rgba(0,0,0,.35);
+    backdrop-filter:blur(6px);
+  }
+  .brand{
+    font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.06em;
+    color:var(--cream);display:flex;align-items:center;gap:10px;
+  }
+  .brand .rule{width:26px;height:1px;background:var(--gold);display:inline-block;}
+  nav ul{display:flex;gap:38px;}
+  nav a{
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);
+    position:relative;padding-bottom:4px;transition:color .3s ease;
+  }
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+    transition:width .35s ease;
+  }
+  nav a:hover{color:var(--cream);}
+  nav a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--gold);color:var(--gold-light);padding:10px 22px;
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;border-radius:2px;
+    transition:background .35s ease, color .35s ease;
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--noir);}
+  #menu-toggle{display:none;background:none;border:none;color:var(--cream);font-size:26px;cursor:pointer;}
+
+  .hero{
+    height:100vh;min-height:640px;position:relative;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(201,161,90,.10), transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(92,20,32,.35), transparent 65%),
+      linear-gradient(180deg, var(--noir) 0%, var(--espresso) 60%, var(--espresso-2) 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(201,161,90,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,161,90,.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 40%, black, transparent 72%);
+            mask-image:radial-gradient(ellipse at 50% 40%, black, transparent 72%);
+    opacity:.5;
+  }
+  .glow-orb{
+    position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(201,161,90,.16), transparent 70%);
+    top:10%;left:50%;transform:translateX(-50%);
+    animation:orbPulse 7s ease-in-out infinite;
+  }
+  @keyframes orbPulse{
+    0%,100%{opacity:.55;transform:translateX(-50%) scale(1);}
+    50%{opacity:.9;transform:translateX(-50%) scale(1.12);}
+  }
+  .hero-inner{position:relative;z-index:2;max-width:840px;padding:0 24px;
+    opacity:0;transform:translateY(28px);animation:heroIn 1.2s cubic-bezier(.2,.7,.2,1) 2.5s forwards;}
+  @keyframes heroIn{to{opacity:1;transform:translateY(0);}}
+  .eyebrow{
+    font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:14px;
+  }
+  .eyebrow .rule{width:40px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(42px,7vw,92px);line-height:1.04;font-weight:500;color:var(--cream);
+    margin-bottom:26px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-light);}
+  .hero p{
+    font-size:17px;line-height:1.8;color:var(--cream-dim);max-width:560px;margin:0 auto 40px;
+    font-weight:300;
+  }
+  .hero-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary,.btn-ghost{
+    padding:16px 34px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+    border-radius:2px;transition:all .4s ease;display:inline-block;
+  }
+  .btn-primary{background:var(--gold);color:var(--noir);border:1px solid var(--gold);}
+  .btn-primary:hover{background:transparent;color:var(--gold-light);box-shadow:0 0 24px rgba(201,161,90,.3);}
+  .btn-ghost{border:1px solid rgba(243,234,217,.35);color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-light);}
+  .scroll-cue{
+    position:absolute;bottom:38px;left:50%;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--cream-dim);
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    opacity:0;animation:heroIn 1s ease 3.2s forwards;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--gold), transparent);
+    animation:scrollLine 1.8s ease-in-out infinite;}
+  @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}
+    50.1%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+  section{position:relative;padding:120px 6vw;}
+  .section-head{max-width:680px;margin:0 auto 70px;text-align:center;}
+  .section-head .eyebrow{justify-content:center;}
+  .section-head h2{font-size:clamp(32px,4.5vw,52px);font-weight:500;color:var(--cream);margin-bottom:18px;}
+  .section-head p{color:var(--cream-dim);font-size:16px;line-height:1.8;font-weight:300;}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  .about{
+    display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+    max-width:1180px;margin:0 auto;padding:100px 6vw;
+  }
+  .about .tag{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+  .about h2{font-size:clamp(30px,4vw,46px);font-weight:500;line-height:1.2;margin-bottom:22px;}
+  .about p{color:var(--cream-dim);line-height:1.85;font-weight:300;margin-bottom:16px;}
+  .stat-row{display:flex;gap:50px;margin-top:34px;}
+  .stat-row div b{display:block;font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--gold-light);font-weight:500;}
+  .stat-row div span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);}
+  .about-visual{
+    aspect-ratio:4/5;border:1px solid rgba(201,161,90,.3);border-radius:4px;
+    background:linear-gradient(160deg, var(--espresso-2), var(--noir));
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .about-visual::after{
+    content:'';position:absolute;inset:14px;border:1px solid rgba(201,161,90,.25);
+  }
+
+  .cat-chips{
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:0 auto 0;max-width:900px;
+    padding:0 6vw 60px;
+  }
+  .cat-chips a{
+    font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);
+    border:1px solid rgba(201,161,90,.35);padding:10px 20px;border-radius:20px;
+    transition:all .35s ease;
+  }
+  .cat-chips a:hover{background:var(--gold);color:var(--noir);border-color:var(--gold);}
+
+  .collection{border-top:1px solid rgba(201,161,90,.14);}
+  .collection .section-head{margin-bottom:56px;}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:36px;max-width:1240px;margin:0 auto;
+  }
+  .card{
+    background:linear-gradient(165deg, var(--espresso) 0%, var(--noir) 100%);
+    border:1px solid rgba(201,161,90,.16);border-radius:6px;overflow:hidden;
+    position:relative;transition:transform .55s cubic-bezier(.2,.7,.2,1), border-color .5s ease, box-shadow .5s ease;
+  }
+  .card:hover{transform:translateY(-10px);border-color:rgba(201,161,90,.55);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6), 0 0 40px -10px rgba(201,161,90,.15);}
+  .card-media{
+    aspect-ratio:5/4;position:relative;overflow:hidden;
+    background:var(--espresso-2);
+  }
+  .card-media img{width:100%;height:100%;object-fit:cover;
+    filter:saturate(0.92) contrast(1.03);
+    transition:transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;}
+  .card-media::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(14,11,9,0) 55%, rgba(14,11,9,.55) 100%);
+    pointer-events:none;
+  }
+  .card:hover .card-media img{transform:scale(1.08);filter:saturate(1.05) contrast(1.05);}
+  .card-badge{
+    position:absolute;top:16px;left:16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--gold-light);border:1px solid rgba(201,161,90,.4);padding:5px 12px;border-radius:20px;
+    background:rgba(14,11,9,.55);z-index:2;
+  }
+  .sale-badge{
+    position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:#1c140f;background:var(--gold-light);padding:5px 12px;border-radius:20px;font-weight:500;z-index:2;
+  }
+  .card-body{padding:26px 26px 30px;border-top:1px solid rgba(201,161,90,.14);}
+  .card-body .kicker{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .card-body h3{font-size:23px;font-weight:500;color:var(--cream);margin-bottom:8px;}
+  .card-body .desc{font-size:13.5px;color:var(--cream-dim);font-weight:300;line-height:1.6;margin-bottom:18px;}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;}
+  .price-wrap{display:flex;flex-direction:column;}
+  .price-old{font-size:13px;color:var(--cream-dim);text-decoration:line-through;text-decoration-color:rgba(205,191,164,.6);opacity:.75;}
+  .price{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold-light);font-weight:500;}
+  .price span{display:block;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:.1em;color:var(--cream-dim);text-transform:uppercase;margin-top:2px;}
+  .view-btn{
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);
+    border-bottom:1px solid var(--gold);padding-bottom:3px;transition:color .3s ease, border-color .3s ease;
+  }
+  .card:hover .view-btn{color:var(--gold-light);border-color:var(--gold-light);}
+
+  .cta-band{
+    text-align:center;padding:140px 6vw;position:relative;overflow:hidden;
+    background:linear-gradient(180deg, var(--espresso-2), var(--noir));
+  }
+  .cta-band h2{font-size:clamp(32px,5vw,58px);font-weight:500;margin-bottom:22px;}
+  .cta-band p{color:var(--cream-dim);max-width:520px;margin:0 auto 36px;font-weight:300;line-height:1.8;}
+
+  footer{
+    border-top:1px solid rgba(201,161,90,.16);padding:70px 6vw 30px;
+    background:var(--noir);
+  }
+  .foot-grid{
+    display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;max-width:1240px;margin:0 auto 60px;
+  }
+  .foot-grid h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+  .foot-grid p{color:var(--cream-dim);font-size:14px;line-height:1.8;font-weight:300;max-width:280px;}
+  .foot-grid li{margin-bottom:12px;}
+  .foot-grid a{font-size:13.5px;color:var(--cream-dim);font-weight:300;transition:color .3s ease;}
+  .foot-grid a:hover{color:var(--gold-light);}
+  .foot-bottom{
+    max-width:1240px;margin:0 auto;padding-top:26px;border-top:1px solid rgba(201,161,90,.14);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:11.5px;color:var(--cream-dim);letter-spacing:.04em;
+  }
+
+  @media (max-width:860px){
+    nav ul{display:none;}
+    #menu-toggle{display:block;}
+    .nav-cta{display:none;}
+    .about{grid-template-columns:1fr;gap:44px;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:480px){
+    section{padding:90px 5vw;}
+    .foot-grid{grid-template-columns:1fr;}
+    .stat-row{gap:30px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="curtain">
+  <div class="panel left"></div>
+  <div class="panel right"></div>
+  <div id="curtain-mark">
+    <div class="monogram serif">TLL</div>
+    <span>The Luxury Lounge</span>
+  </div>
+</div>
+
+<header id="siteHeader">
+  <a href="#top" class="brand"><span class="rule"></span>The Luxury Lounge<span class="rule"></span></a>
+  <nav>
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#seaters">Sofas</a></li>
+      <li><a href="#sectionals">Sectionals</a></li>
+      <li><a href="#about">Atelier</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="#contact" class="nav-cta">Book a Consultation</a>
+  <button id="menu-toggle" aria-label="Menu">&#9776;</button>
+</header>
+
+<section class="hero" id="top">
+  <div class="glow-orb"></div>
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="rule"></span>Handcrafted Seating &middot; Est. Atelier<span class="rule"></span></div>
+    <h1>Sit in<br><em>quiet grandeur</em></h1>
+    <p>The Luxury Lounge crafts sofas and sectionals for those who consider a room unfinished without one honest, beautiful place to sit. Full-grain leathers, hand-tied springs, brass finishings.</p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-primary">Explore the Collection</a>
+      <a href="#about" class="btn-ghost">Our Craft</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="tag">The Atelier</div>
+    <h2>Every seam considered.<br>Every frame built to outlive trend.</h2>
+    <p>Since our first workshop, The Luxury Lounge has built seating the old way — kiln-dried hardwood frames, eight-way hand-tied springs, and upholstery cut by hand from full-grain leather and Belgian linen.</p>
+    <p>Each silhouette in our collection is designed first for the body, then for the room — so a piece that looks effortless in a photograph still feels extraordinary after the thousandth evening spent in it.</p>
+    <div class="stat-row">
+      <div><b>27</b><span>Years of Craft</span></div>
+      <div><b>1,400+</b><span>Homes Furnished</span></div>
+      <div><b>12</b><span>Signature Silhouettes</span></div>
+    </div>
+  </div>
+  <div class="about-visual reveal">
+    <svg viewBox="0 0 300 340" width="70%">
+      <defs>
+        <linearGradient id="frameGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e9d3a3"/><stop offset="1" stop-color="#8a6a2f"/>
+        </linearGradient>
+      </defs>
+      <rect x="20" y="20" width="260" height="300" fill="none" stroke="url(#frameGold)" stroke-width="1"/>
+      <rect x="34" y="34" width="232" height="272" fill="none" stroke="url(#frameGold)" stroke-width="0.6" opacity="0.6"/>
+      <circle cx="150" cy="170" r="70" fill="none" stroke="url(#frameGold)" stroke-width="0.8"/>
+      <text x="150" y="178" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="30" fill="#e9d3a3" font-style="italic">TLL</text>
+    </svg>
+  </div>
+</section>
+
+<div class="cat-chips reveal">
+  <a href="#seaters">1 Seater</a>
+  <a href="#twoseaters">2 Seater</a>
+  <a href="#threeseaters">3 Seater</a>
+  <a href="#fourseaters">4 Seater</a>
+  <a href="#ushaped">U-Shaped</a>
+  <a href="#lshaped">L-Shaped</a>
+</div>
+
+<section class="collection" id="collection">
+  <div class="section-head reveal">
+    <div class="eyebrow">The Collection</div>
+    <h2>Twelve silhouettes, one philosophy</h2>
+    <p>From an intimate reading chair to a grand U-shaped sectional built for gathering — each piece is available in a curated palette of leathers and weaves. Prices shown in GBP, for a limited time.</p>
+  </div>
+</section>
+
+<section class="collection" id="seaters">
+  <div class="section-head reveal">
+    <div class="eyebrow">01 &mdash; Solo Seating</div>
+    <h2>1 Seater Armchairs</h2>
+    <p>A single, generous seat for the reading corner, the bedroom window, or the head of the room.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/2079249/pexels-photo-2079249.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Noir Velvet Armchair">
+        <span class="card-badge">Noir Collection</span>
+        <span class="sale-badge">Save &pound;30</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Noir Collection</div>
+        <h3>Noir Velvet Armchair</h3>
+        <p class="desc">Deep charcoal velvet over a hand-carved walnut frame with brass castors.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;180</span>
+            <div class="price">&pound;150<span>Full-grain velvet</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/25484449/pexels-photo-25484449.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ivory Boucle Armchair">
+        <span class="card-badge">Ivory Collection</span>
+        <span class="sale-badge">Save &pound;25</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Ivory Collection</div>
+        <h3>Ivory Boucle Armchair</h3>
+        <p class="desc">Textured boucle wool with a bleached oak frame, soft to every touch.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;170</span>
+            <div class="price">&pound;145<span>Boucle wool</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="collection" id="twoseaters">
+  <div class="section-head reveal">
+    <div class="eyebrow">02 &mdash; Intimate Pairs</div>
+    <h2>2 Seater Loveseats</h2>
+    <p>Compact enough for a study, gracious enough for two to linger over coffee.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/6312357/pexels-photo-6312357.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kensington Loveseat">
+        <span class="card-badge">Kensington Line</span>
+        <span class="sale-badge">Save &pound;40</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Kensington Line</div>
+        <h3>Kensington Loveseat</h3>
+        <p class="desc">Burgundy leather two-seater with rolled arms and nailhead trim.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;290</span>
+            <div class="price">&pound;250<span>Full-grain leather</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/5490341/pexels-photo-5490341.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mirabelle Loveseat">
+        <span class="card-badge">Mirabelle Line</span>
+        <span class="sale-badge">Save &pound;35</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Mirabelle Line</div>
+        <h3>Mirabelle Loveseat</h3>
+        <p class="desc">Warm sand linen weave over a solid beech frame, tailored piping.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;275</span>
+            <div class="price">&pound;240<span>Belgian linen</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="collection" id="threeseaters">
+  <div class="section-head reveal">
+    <div class="eyebrow">03 &mdash; The Centrepiece</div>
+    <h2>3 Seater Sofas</h2>
+    <p>The room's anchor — built generous, tailored precise.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/18943248/pexels-photo-18943248.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Windsor Grand Sofa">
+        <span class="card-badge">Windsor Line</span>
+        <span class="sale-badge">Save &pound;40</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Windsor Line</div>
+        <h3>Windsor Grand Sofa</h3>
+        <p class="desc">Espresso leather three-seater, deep seat, hand-tied spring base.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;390</span>
+            <div class="price">&pound;350<span>Nappa leather</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/17264275/pexels-photo-17264275.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Belmore Chesterfield">
+        <span class="card-badge">Belmore Line</span>
+        <span class="sale-badge">Save &pound;35</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Belmore Line</div>
+        <h3>Belmore Chesterfield</h3>
+        <p class="desc">Deep wine leather Chesterfield with hand-studded button rows.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;375</span>
+            <div class="price">&pound;340<span>Chesterfield leather</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="collection" id="fourseaters">
+  <div class="section-head reveal">
+    <div class="eyebrow">04 &mdash; Made for Gathering</div>
+    <h2>4 Seater Sofas</h2>
+    <p>For the family room built around long evenings and full guest lists.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/19689230/pexels-photo-19689230.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Grandeur Four-Seat Sofa">
+        <span class="card-badge">Grandeur Line</span>
+        <span class="sale-badge">Save &pound;49</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Grandeur Line</div>
+        <h3>Grandeur Four-Seat Sofa</h3>
+        <p class="desc">Extended four-seat silhouette in cognac leather, sink-in cushions.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;499</span>
+            <div class="price">&pound;450<span>Cognac leather</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/6070190/pexels-photo-6070190.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ashford Modular Four-Seat">
+        <span class="card-badge">Ashford Line</span>
+        <span class="sale-badge">Save &pound;50</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Ashford Line</div>
+        <h3>Ashford Modular Four-Seat</h3>
+        <p class="desc">Moss-green performance weave, modular base for flexible living.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;480</span>
+            <div class="price">&pound;430<span>Performance weave</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="collection" id="ushaped">
+  <div class="section-head reveal">
+    <div class="eyebrow">05 &mdash; The Grand Gathering</div>
+    <h2>U-Shaped Sectionals</h2>
+    <p>Three sides of seating built around the room's most important conversations.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/15580493/pexels-photo-15580493.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Monarch U-Sectional">
+        <span class="card-badge">Monarch Line</span>
+        <span class="sale-badge">Save &pound;40</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Monarch Line</div>
+        <h3>Monarch U-Sectional</h3>
+        <p class="desc">Deep espresso leather, low-profile silhouette, brushed brass legs.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;550</span>
+            <div class="price">&pound;510<span>Full-grain leather</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/6510974/pexels-photo-6510974.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Regency U-Shape Lounge">
+        <span class="card-badge">Regency Line</span>
+        <span class="sale-badge">Save &pound;45</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Regency Line</div>
+        <h3>Regency U-Shape Lounge</h3>
+        <p class="desc">Sand boucle sectional with oversized bolster cushions, oak feet.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;575</span>
+            <div class="price">&pound;530<span>Boucle wool</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="collection" id="lshaped">
+  <div class="section-head reveal">
+    <div class="eyebrow">06 &mdash; The Corner Statement</div>
+    <h2>L-Shaped Sectionals</h2>
+    <p>A chaise that turns the corner into the best seat in the house.</p>
+  </div>
+  <div class="grid">
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/8583536/pexels-photo-8583536.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sovereign L-Sectional">
+        <span class="card-badge">Sovereign Line</span>
+        <span class="sale-badge">Save &pound;40</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Sovereign Line</div>
+        <h3>Sovereign L-Sectional</h3>
+        <p class="desc">Charcoal leather corner sofa with an extended left-hand chaise.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;520</span>
+            <div class="price">&pound;480<span>Full-grain leather</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-media">
+        <img src="https://images.pexels.com/photos/1125135/pexels-photo-1125135.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chatsworth L-Shape Corner">
+        <span class="card-badge">Chatsworth Line</span>
+        <span class="sale-badge">Save &pound;45</span>
+      </div>
+      <div class="card-body">
+        <div class="kicker">Chatsworth Line</div>
+        <h3>Chatsworth L-Shape Corner</h3>
+        <p class="desc">Cognac tan leather with a right-hand chaise, brass sabre legs.</p>
+        <div class="card-foot">
+          <div class="price-wrap">
+            <span class="price-old">&pound;540</span>
+            <div class="price">&pound;495<span>Nappa leather</span></div>
+          </div>
+          <a href="#contact" class="view-btn">Enquire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="reveal">
+    <div class="eyebrow" style="justify-content:center;"><span class="rule"></span>Private Consultation<span class="rule"></span></div>
+    <h2>Let's design your room around one perfect sofa.</h2>
+    <p>Book a private consultation with our design atelier — in showroom, or at home. We'll help you choose fabric, frame, and finish.</p>
+    <div class="hero-btns">
+      <a href="mailto:atelier@theluxurylounge.com" class="btn-primary">Email the Atelier</a>
+      <a href="tel:+442000000000" class="btn-ghost">Call Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>The Luxury Lounge</h4>
+      <p>Fine sofas and sectionals, hand-built to order. Full-grain leathers, hand-tied springs, and brass finishings — crafted for rooms that are meant to last.</p>
+    </div>
+    <div>
+      <h4>Collection</h4>
+      <ul>
+        <li><a href="#seaters">1 Seater</a></li>
+        <li><a href="#twoseaters">2 Seater</a></li>
+        <li><a href="#threeseaters">3 Seater</a></li>
+        <li><a href="#fourseaters">4 Seater</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sectionals</h4>
+      <ul>
+        <li><a href="#ushaped">U-Shaped</a></li>
+        <li><a href="#lshaped">L-Shaped</a></li>
+        <li><a href="#about">The Atelier</a></li>
+        <li><a href="#contact">Consultation</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#contact">Book an Appointment</a></li>
+        <li><a href="mailto:atelier@theluxurylounge.com">atelier@theluxurylounge.com</a></li>
+        <li><a href="tel:+442000000000">+44 20 0000 0000</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; 2026 The Luxury Lounge. All rights reserved.</span>
+    <span>Crafted with care, seat by seat.</span>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('load', function(){
+    var curtain = document.getElementById('curtain');
+    setTimeout(function(){
+      curtain.classList.add('open');
+      setTimeout(function(){ curtain.classList.add('done'); }, 1600);
+    }, 900);
+  });
+
+  var header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  });
+
+  var toggle = document.getElementById('menu-toggle');
+  var navList = document.querySelector('header nav ul');
+  toggle.addEventListener('click', function(){
+    if(navList.style.display === 'flex'){
+      navList.style.display = 'none';
+    } else {
+      navList.style.display = 'flex';
+      navList.style.flexDirection = 'column';
+      navList.style.position = 'fixed';
+      navList.style.top = '70px';
+      navList.style.right = '6vw';
+      navList.style.background = 'rgba(14,11,9,.97)';
+      navList.style.border = '1px solid rgba(201,161,90,.3)';
+      navList.style.padding = '20px 30px';
+      navList.style.gap = '20px';
+      navList.style.borderRadius = '4px';
+    }
+  });
+
+  var reveals = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(function(el){ obs.observe(el); });
+</script>
+
+</body>
+</html>
